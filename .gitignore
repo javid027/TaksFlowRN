@@ -39,3 +39,11 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Build output of local native modules (Gradle / Xcode)
+modules/*/android/build/
+modules/*/android/.gradle/
+modules/*/ios/build/
+
+# Source archives made for copying the project between machines
+/TaskFlow-source.zip

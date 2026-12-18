@@ -1,0 +1,20 @@
+<!--
+  Merged into the app's manifest by the Android manifest merger, because this
+  module is a library project that autolinking adds to the app.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <!-- exported: the launcher (another app) must be able to send it APPWIDGET_UPDATE. -->
+    <receiver
+      android:name="expo.modules.taskflowandroid.widget.TodayWidgetReceiver"
+      android:exported="true"
+      android:label="@string/taskflow_widget_title">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/taskflow_today_widget_info" />
+    </receiver>
+  </application>
+</manifest>

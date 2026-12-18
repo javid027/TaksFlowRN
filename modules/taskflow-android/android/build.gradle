@@ -1,0 +1,41 @@
+// Local Expo module: an ordinary Android *library* project. Autolinking finds it
+// via ../expo-module.config.json and adds it to the app like any npm module, so
+// its AndroidManifest.xml and res/ merge into the app (manifest merger).
+buildscript {
+  repositories {
+    mavenCentral()
+  }
+  dependencies {
+    // Glance widgets are written as @Composable functions: they need the
+    // Compose compiler plugin, pinned to the project's Kotlin version.
+    classpath("org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:${kotlinVersion}")
+  }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'expo-module-gradle-plugin'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+
+group = 'com.taskflow'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.taskflowandroid"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+  buildFeatures {
+    compose true
+  }
+}
+
+dependencies {
+  // ShortcutManagerCompat / IconCompat (launcher shortcuts). Same version expo-modules-core uses: no upgrade.
+  implementation 'androidx.core:core-ktx:1.17.0'
+  // Home-screen widget: Glance turns composables into RemoteViews.
+  // 1.2.0 = the version expo-widgets (Phase 12) uses: two Glance versions in one
+  // app made Gradle fail to resolve glance-appwidget-external-protobuf.
+  implementation 'androidx.glance:glance-appwidget:1.2.0'
+  implementation 'androidx.glance:glance-material3:1.2.0'
+}

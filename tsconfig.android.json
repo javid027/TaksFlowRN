@@ -1,0 +1,8 @@
+{
+  // Second type-check pass that resolves imports the way Metro does on Android.
+  // tsconfig.json resolves `.ios` first; this one resolves `.android` first.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "moduleSuffixes": [".android", ".native", ""]
+  }
+}

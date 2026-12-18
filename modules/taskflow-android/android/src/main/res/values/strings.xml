@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="taskflow_shortcut_new_task">New task</string>
+  <string name="taskflow_shortcut_new_task_long">Add a new task</string>
+  <string name="taskflow_shortcut_task_gone">This task was completed or deleted</string>
+  <string name="taskflow_widget_title">Today</string>
+  <string name="taskflow_widget_description">Your tasks for today, with overdue ones first.</string>
+  <string name="taskflow_widget_empty">All clear for today</string>
+  <string name="taskflow_widget_today">Today</string>
+  <string name="taskflow_widget_yesterday">Yesterday</string>
+  <string name="taskflow_widget_overdue">%1$d overdue</string>
+  <plurals name="taskflow_widget_count">
+    <item quantity="one">%1$d task</item>
+    <item quantity="other">%1$d tasks</item>
+  </plurals>
+</resources>

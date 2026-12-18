@@ -1,6 +1,21 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "strict": true
-  }
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "exactOptionalPropertyTypes": false,
+    // Metro resolves `./Button` to Button.ios.tsx / Button.android.tsx at bundle time.
+    // TypeScript does not know about Metro, so we tell it the same suffix order.
+    // Both platform files are still type-checked because `include` picks them up;
+    // each one is annotated with the shared `*.types.ts` contract so they cannot drift.
+    "moduleSuffixes": [".ios", ".android", ".native", ""],
+    "paths": {
+      "@/*": ["./src/*"],
+      // Local Expo native modules (autolinked from ./modules). Metro reads these paths too.
+      "@modules/*": ["./modules/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
 }
